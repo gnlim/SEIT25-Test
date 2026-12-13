@@ -1,9 +1,12 @@
+
 package io.cucumber.pages;
 
-import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import io.appium.java_client.support.PageFactory;
-import java.time.Duration;
 import org.openqa.selenium.chrome.ChromeDriver;
+import java.time.Duration;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 public class Page {
 
@@ -11,7 +14,6 @@ public class Page {
 
   public Page(ChromeDriver driver) {
     this.driver = driver;
-    PageFactory.initElements(new AppiumFieldDecorator(driver, Duration.ofSeconds(5)), this);
     waitForPageLoad();
   }
 
@@ -19,7 +21,13 @@ public class Page {
     try {
       Thread.sleep(Duration.ofSeconds(5));
     } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
       throw new RuntimeException(e);
     }
+  }
+
+  protected void waitUntilElementVisible(WebElement element) {
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait.until(ExpectedConditions.visibilityOf(element));
   }
 }

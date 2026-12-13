@@ -1,5 +1,9 @@
-.idea
+# Maven build files
+target/
+
+# IntelliJ files
+.idea/
 *.iml
 
-target/
-*.versionsBackup
+# Logs
+*.log
